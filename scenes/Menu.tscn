@@ -1,0 +1,62 @@
+[gd_scene load_steps=4 format=3 uid="uid://b0uxdegw6tqua"]
+
+[ext_resource type="Script" uid="uid://b77xw08fb0eex" path="res://scripts/menu.gd" id="1_xdvgc"]
+[ext_resource type="Texture2D" uid="uid://cp77v5gk10w0k" path="res://assets/menus/menu1.png" id="2_upctu"]
+[ext_resource type="FontFile" uid="uid://d35gom57ekvcx" path="res://assets/PixelOperator8-Bold.ttf" id="3_11y2r"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 93.0
+offset_top = 10.0
+offset_right = 133.0
+offset_bottom = 50.0
+script = ExtResource("1_xdvgc")
+
+[node name="bg" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = -377.0
+offset_top = -299.0
+offset_right = -249.0
+offset_bottom = -171.0
+scale = Vector2(7.309521, 4.9945135)
+texture = ExtResource("2_upctu")
+
+[node name="Camera2D" type="Camera2D" parent="bg"]
+position = Vector2(68.40394, 64.27052)
+scale = Vector2(0.10713513, 0.17399067)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 330.00006
+offset_top = -265.0
+offset_right = 392.00006
+offset_bottom = -164.0
+scale = Vector2(2.9684284, 2.6587305)
+
+[node name="level_1" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "Level 1"
+
+[node name="level_2" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "Level 2"
+
+[node name="level_3" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "Level 3"
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = -239.0
+offset_top = 236.99998
+offset_right = -101.0
+offset_bottom = 260.0
+scale = Vector2(4.550873, 5.842733)
+theme_override_colors/font_color = Color(0.072842635, 0.072842635, 0.072842635, 1)
+theme_override_fonts/font = ExtResource("3_11y2r")
+text = "Carrotaid"
+
+[connection signal="pressed" from="VBoxContainer/level_1" to="." method="_on_level_1_pressed"]
+[connection signal="pressed" from="VBoxContainer/level_2" to="." method="_on_level_2_pressed"]
+[connection signal="pressed" from="VBoxContainer/level_3" to="." method="_on_level_3_pressed"]

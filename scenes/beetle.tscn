@@ -1,0 +1,150 @@
+[gd_scene load_steps=21 format=3 uid="uid://bevny5nsddfoo"]
+
+[ext_resource type="Texture2D" uid="uid://evsc6hg3crxw" path="res://assets/enemy/BeetleAttack1.png" id="1_g2qrh"]
+[ext_resource type="Script" uid="uid://bqyd44yco8y3l" path="res://scripts/beetle.gd" id="1_w5j00"]
+[ext_resource type="Texture2D" uid="uid://cv763cgn07l4w" path="res://assets/enemy/BeetleMove.png" id="2_w5j00"]
+[ext_resource type="Texture2D" uid="uid://hjg42icowdrc" path="res://assets/enemy/RWEREW.png" id="3_c3xpc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g2qrh"]
+size = Vector2(20, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c3xpc"]
+atlas = ExtResource("1_g2qrh")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7vuf7"]
+atlas = ExtResource("1_g2qrh")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_88ub3"]
+atlas = ExtResource("1_g2qrh")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_miimq"]
+atlas = ExtResource("1_g2qrh")
+region = Rect2(96, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dwiof"]
+atlas = ExtResource("1_g2qrh")
+region = Rect2(128, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s7k2w"]
+atlas = ExtResource("1_g2qrh")
+region = Rect2(160, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fl378"]
+atlas = ExtResource("3_c3xpc")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_34ahk"]
+atlas = ExtResource("3_c3xpc")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7td01"]
+atlas = ExtResource("3_c3xpc")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o3y43"]
+atlas = ExtResource("3_c3xpc")
+region = Rect2(96, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qvtb7"]
+atlas = ExtResource("2_w5j00")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_067g7"]
+atlas = ExtResource("2_w5j00")
+region = Rect2(32, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h87rs"]
+atlas = ExtResource("2_w5j00")
+region = Rect2(64, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2snk8"]
+atlas = ExtResource("2_w5j00")
+region = Rect2(96, 64, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fl378"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c3xpc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7vuf7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_88ub3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_miimq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dwiof")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s7k2w")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fl378")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_34ahk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7td01")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o3y43")
+}],
+"loop": false,
+"name": &"damage",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qvtb7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_067g7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h87rs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2snk8")
+}],
+"loop": true,
+"name": &"move",
+"speed": 10.0
+}]
+
+[node name="Beetle" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 4
+script = ExtResource("1_w5j00")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-2, -6)
+shape = SubResource("RectangleShape2D_g2qrh")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -8)
+sprite_frames = SubResource("SpriteFrames_fl378")
+animation = &"move"
+flip_h = true
+
+[node name="RayCastLeft" type="RayCast2D" parent="."]
+position = Vector2(0, -7)
+target_position = Vector2(-14, 0)
+collision_mask = 4
+
+[node name="RayCastRight" type="RayCast2D" parent="."]
+position = Vector2(0, -7)
+target_position = Vector2(10, 0)
+collision_mask = 4

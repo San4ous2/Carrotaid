@@ -1,0 +1,27 @@
+[gd_scene load_steps=4 format=3 uid="uid://ti0ijttfp10b"]
+
+[ext_resource type="Script" uid="uid://brerqspgoadue" path="res://scripts/carbullet.gd" id="1_5glhv"]
+[ext_resource type="Texture2D" uid="uid://cqy5ylkm1hcw4" path="res://assets/player/carrotlgold.png" id="2_0ybmv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5glhv"]
+size = Vector2(9, 6)
+
+[node name="Carbullet" type="Area2D"]
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1_5glhv")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -8)
+scale = Vector2(0.48891333, 0.50735456)
+texture = ExtResource("2_0ybmv")
+flip_h = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_5glhv")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+position = Vector2(0, -7)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://v00ks7mvp4di"]
+
+[ext_resource type="AudioStream" uid="uid://cbvv7akovpq5x" path="res://assets/music/342142__hmmm101__pixel-song-27.wav" id="1_05ggv"]
+
+[node name="Music" type="AudioStreamPlayer"]
+stream = ExtResource("1_05ggv")

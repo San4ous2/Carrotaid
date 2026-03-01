@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://bntkfo5lutrqb"]
+
+[ext_resource type="Texture2D" uid="uid://dgq63xtx1kco5" path="res://assets/world/oneway.png" id="1_5lkpq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_16xpc"]
+size = Vector2(54, 20)
+
+[node name="AnimatableBody2D" type="AnimatableBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_5lkpq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-4, -8)
+scale = Vector2(1, 0.84000045)
+shape = SubResource("RectangleShape2D_16xpc")
+one_way_collision = true
