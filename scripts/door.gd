@@ -10,5 +10,5 @@ func _on_body_entered(body: Node2D) -> void:
 		
 		if beetles.size() == 0:
 			Global.unlocked_levels += 1
-			
+			await get_tree().create_timer(0.4).timeout
 			get_tree().change_scene_to_file(menu)

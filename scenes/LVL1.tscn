@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=4 uid="uid://b6h2yfofcxqar"]
+[gd_scene load_steps=17 format=4 uid="uid://b6h2yfofcxqar"]
 
 [ext_resource type="PackedScene" uid="uid://dvgen18efsvr3" path="res://scenes/player.tscn" id="1_vkqww"]
 [ext_resource type="PackedScene" uid="uid://e0c0k60u481x" path="res://scenes/point_light_2d.tscn" id="2_pmkeb"]
@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://bevny5nsddfoo" path="res://scenes/beetle.tscn" id="6_dd483"]
 [ext_resource type="PackedScene" uid="uid://cb8hn8pfickdb" path="res://scenes/killzone.tscn" id="7_pmkeb"]
 [ext_resource type="PackedScene" uid="uid://beky44cdxjn24" path="res://scenes/door.tscn" id="8_6e5yk"]
+[ext_resource type="AudioStream" uid="uid://cbvv7akovpq5x" path="res://assets/music/342142__hmmm101__pixel-song-27.wav" id="9_upo6d"]
 
 [sub_resource type="TileSet" id="TileSet_ibkli"]
 
@@ -533,17 +534,17 @@ SPACE-jump
 LMB = attack"
 
 [node name="Label2" type="Label" parent="."]
-offset_left = 83.00001
-offset_top = 7.000002
-offset_right = 414.0
+offset_left = 81.00001
+offset_top = 7.0000005
+offset_right = 222.27896
 offset_bottom = 108.0
 scale = Vector2(0.91308725, 0.95599216)
 theme_override_colors/font_color = Color(0.48570347, 0.48570353, 0.48570347, 1)
 text = "Kill all the bugs 
-and go into the 
-RIGHT door"
+and dont let them get on  your head"
 autowrap_mode = 1
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+[node name="Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_upo6d")
 autoplay = true
 bus = &"Music"

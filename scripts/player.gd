@@ -11,6 +11,7 @@ const DAMAGE = 25
 
 
 @onready var beetle: CharacterBody2D = $Beetle
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 
@@ -38,6 +39,7 @@ func die():
 	dead = true
 	is_hurt = true
 	animated_sprite.play("death")
+	animation_player.play("death")
 	await animated_sprite.animation_finished
 	get_tree().reload_current_scene()
 	

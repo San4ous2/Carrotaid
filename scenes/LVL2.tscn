@@ -391,7 +391,7 @@ position = Vector2(220, -154)
 [node name="Beetle5" parent="Beetles" instance=ExtResource("8_0lnhp")]
 position = Vector2(-16, -125)
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+[node name="Music" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("8_ls0pc")
 autoplay = true
 bus = &"Music"

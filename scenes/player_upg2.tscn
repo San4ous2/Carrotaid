@@ -1,8 +1,9 @@
-[gd_scene load_steps=82 format=3 uid="uid://d15ver7hdbhm4"]
+[gd_scene load_steps=86 format=3 uid="uid://d15ver7hdbhm4"]
 
 [ext_resource type="Script" uid="uid://bm6ora3mxumbw" path="res://scripts/player_upg_2.gd" id="1_g5mec"]
 [ext_resource type="Texture2D" uid="uid://cchtj65ati8gq" path="res://assets/player/goldencarrot.png" id="2_053aj"]
 [ext_resource type="Texture2D" uid="uid://hxa3m3vkf566" path="res://assets/player/Carrot-sheet.png" id="2_g5mec"]
+[ext_resource type="AudioStream" uid="uid://bkwr4gp3tetcu" path="res://assets/music/398068__happyparakeet__pixel-death (1).wav" id="4_gx5ln"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g5mec"]
 atlas = ExtResource("2_g5mec")
@@ -489,7 +490,7 @@ animations = [{
 }],
 "loop": false,
 "name": &"deathg",
-"speed": 10.0
+"speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -584,6 +585,43 @@ size = Vector2(12, 18)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g2els"]
 size = Vector2(30, 9)
 
+[sub_resource type="Animation" id="Animation_qhqgy"]
+resource_name = "death"
+length = 1.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimationPlayer/Death:playing")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.26666668),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_qlg0r"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimationPlayer/Death:playing")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dqkch"]
+_data = {
+&"RESET": SubResource("Animation_qlg0r"),
+&"death": SubResource("Animation_qhqgy")
+}
+
 [node name="Player" type="CharacterBody2D"]
 z_index = 5
 collision_layer = 4
@@ -594,7 +632,7 @@ script = ExtResource("1_g5mec")
 position = Vector2(1, -16)
 scale = Vector2(1, 0.984375)
 sprite_frames = SubResource("SpriteFrames_j2b1d")
-animation = &"run_jumpg"
+animation = &"deathg"
 autoplay = "idleg"
 flip_h = true
 
@@ -609,5 +647,14 @@ collision_mask = 2
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea"]
 position = Vector2(-1, -10.5)
 shape = SubResource("RectangleShape2D_g2els")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_dqkch")
+}
+
+[node name="Death" type="AudioStreamPlayer" parent="AnimationPlayer"]
+stream = ExtResource("4_gx5ln")
+bus = &"Death"
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
